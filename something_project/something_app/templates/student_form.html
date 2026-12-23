@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>სტუდენტის რეგისტრაცია</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+            margin: 0;
+        }
+        .form-container {
+            background: #ffffff;
+            padding: 28px 32px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 420px;
+        }
+        h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #222;
+        }
+        .field-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 0;
+            color: #dc2626;
+            font-size: 13px;
+        }
+        button {
+            width: 100%;
+            padding: 11px;
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>სტუდენტის რეგისტრაცია</h2>
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="field-group">
+                <label for="{{ form.first_name.id_for_label }}">სახელი:</label>
+                {{ form.first_name }}
+                {{ form.first_name.errors }}
+            </div>
+
+            <div class="field-group">
+                <label for="{{ form.last_name.id_for_label }}">გვარი:</label>
+                {{ form.last_name }}
+                {{ form.last_name.errors }}
+            </div>
+
+            <div class="field-group">
+                <label for="{{ form.email.id_for_label }}">ელფოსტა:</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="field-group">
+                <label for="{{ form.age.id_for_label }}">ასაკი:</label>
+                {{ form.age }}
+                {{ form.age.errors }}
+            </div>
+
+            <div class="field-group">
+                <label for="{{ form.course.id_for_label }}">კურსის დასახელება:</label>
+                {{ form.course }}
+                {{ form.course.errors }}
+            </div>
+
+            <button type="submit">რეგისტრაცია</button>
+        </form>
+    </div>
+</body>
+</html>
